@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Digitora — Smart Barcode &amp; Card Number Validator Lab</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">D#</span>
+        <span>
+          Digitora
+          <span class="brand-subtitle">Check-Digit Validator Lab</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/barcode.html">Barcode Validator</a></li>
+          <li><a href="/card.html">Card Validator</a></li>
+          <li><a href="/calculator.html">Calculator</a></li>
+          <li><a href="/simulator.html">Error Simulator</a></li>
+          <li><a href="/reports.html">Reports</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="hero-eyebrow">Educational Checksum Lab • v1.0</span>
+      <h1 id="hero-title">Learn how check digits catch typing mistakes — and where they have limits.</h1>
+      <p class="hero-lead">
+        Digitora is a hands-on learning lab for students, teachers, and beginner developers.
+        Validate EAN-13 and UPC-A barcodes, test sample numbers with the Luhn algorithm,
+        calculate missing check digits, and simulate real typing mistakes.
+      </p>
+
+      <div class="flow-strip" aria-label="Core learning workflow">
+        <span>1. Enter a sample number</span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span>2. Run the check-digit rule</span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span>3. See the result</span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span>4. Test a typing mistake</span>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <span>5. Learn what is caught or missed</span>
+      </div>
+
+      <div class="status-bar">
+        <div id="backend-health" class="pill" role="status">Checking backend status…</div>
+        <div id="session-count" class="pill">Session tests: 0</div>
+      </div>
+    </section>
+
+    <section class="cards-region" aria-labelledby="tools-heading">
+      <h2 id="tools-heading" style="margin-block-end: 1rem;">Interactive Lab Tools</h2>
+      <div class="card-grid three-col">
+        <article class="card card-interactive">
+          <h3>Barcode Validator</h3>
+          <p>Check 13-digit EAN-13 and 12-digit UPC-A sample barcodes, verify length, and inspect the weighted check-digit math.</p>
+          <div class="card-footer">
+            <a class="btn btn-primary" href="/barcode.html">Open Barcode Validator</a>
+          </div>
+        </article>
+
+        <article class="card card-interactive">
+          <h3>Card Number Validator</h3>
+          <p>Run the Luhn (Mod-10) algorithm on safe test numbers and learn why passing Luhn never proves a card is real or active.</p>
+          <div class="card-footer">
+            <a class="btn btn-primary" href="/card.html">Open Card Validator</a>
+          </div>
+        </article>
+
+        <article class="card card-interactive">
+          <h3>Check-Digit Calculator</h3>
+          <p>Enter a partial payload without its final digit for EAN-13, UPC-A, or Luhn and compute the exact expected check digit.</p>
+          <div class="card-footer">
+            <a class="btn btn-accent" href="/calculator.html">Open Calculator</a>
+          </div>
+        </article>
+
+        <article class="card card-interactive">
+          <h3>Error Simulator</h3>
+          <p>Introduce single-digit changes, adjacent swaps, missing digits, or extra digits — and see which mistakes are caught or missed.</p>
+          <div class="card-footer">
+            <a class="btn btn-accent" href="/simulator.html">Open Error Simulator</a>
+          </div>
+        </article>
+
+        <article class="card card-interactive">
+          <h3>Validation Reports</h3>
+          <p>Review every check and simulation from your current browser session, filter outcomes, and clear session history anytime.</p>
+          <div class="card-footer">
+            <a class="btn btn-secondary" href="/reports.html">View Session Reports</a>
+          </div>
+        </article>
+
+        <article class="card card-interactive">
+          <h3>About &amp; Algorithms</h3>
+          <p>Understand the step-by-step math behind EAN-13, UPC-A, and Luhn, plus known mathematical blind spots and project scope.</p>
+          <div class="card-footer">
+            <a class="btn btn-secondary" href="/about.html">Read Algorithm Guide</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="notice-box safety" style="margin-block-start: 1.75rem;" aria-labelledby="safety-heading">
+      <h2 id="safety-heading" style="font-size: 1.05rem; margin-block-end: 0.35rem; color: #1e3a8a;">
+        Educational Safety Notice
+      </h2>
+      <p style="margin: 0;">
+        Digitora is strictly an educational simulator. It never connects to banks, payment networks,
+        identity databases, or barcode registries. Use sample data only — never enter real credit card
+        numbers, CVVs, PINs, or passwords.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Digitora — Learn how number checks work. Test carefully. Understand the limits.</p>
+      <p>Educational tool • Sample data only</p>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

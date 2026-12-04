@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Barcode Validator — Digitora</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">D#</span>
+        <span>
+          Digitora
+          <span class="brand-subtitle">Check-Digit Validator Lab</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/barcode.html" aria-current="page">Barcode Validator</a></li>
+          <li><a href="/card.html">Card Validator</a></li>
+          <li><a href="/calculator.html">Calculator</a></li>
+          <li><a href="/simulator.html">Error Simulator</a></li>
+          <li><a href="/reports.html">Reports</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="page-header">
+      <h1>Barcode Validator (EAN-13 &amp; UPC-A)</h1>
+      <p>Enter a sample barcode to verify its digit length and compare its final check digit against the calculated value.</p>
+    </div>
+
+    <div class="two-col-layout">
+      <section class="form-panel" aria-labelledby="barcode-form-title">
+        <h2 id="barcode-form-title" style="margin-block-end: 1rem;">Check a Sample Barcode</h2>
+
+        <div class="preset-group">
+          <span class="preset-label">Try a quick test sample:</span>
+          <div class="btn-row">
+            <button type="button" class="preset-btn" data-preset-format="ean13" data-preset-value="4006381333931">Valid EAN-13</button>
+            <button type="button" class="preset-btn" data-preset-format="ean13" data-preset-value="4006381333939">Wrong EAN-13 Digit</button>
+            <button type="button" class="preset-btn" data-preset-format="upca" data-preset-value="036000291452">Valid UPC-A</button>
+            <button type="button" class="preset-btn" data-preset-format="upca" data-preset-value="03600029145">Short Length</button>
+            <button type="button" class="preset-btn" data-preset-format="ean13" data-preset-value="400638133ABC1">Letters Test</button>
+          </div>
+        </div>
+
+        <form id="barcode-form" action="/api/validate/barcode" method="POST" novalidate aria-labelledby="barcode-form-title">
+          <fieldset class="choice-group">
+            <legend>Barcode Format</legend>
+            <div class="radio-grid">
+              <label class="radio-option">
+                <input type="radio" name="format" value="ean13" checked>
+                <span>EAN-13 (13 digits)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="format" value="upca">
+                <span>UPC-A (12 digits)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="barcode-input">Sample Barcode Number <span aria-hidden="true">*</span></label>
+            <span id="barcode-help" class="hint">Enter digits 0–9 only (13 digits for EAN-13, 12 digits for UPC-A). Do not include spaces or hyphens.</span>
+            <input
+              type="text"
+              id="barcode-input"
+              name="number"
+              class="mono-input"
+              inputmode="numeric"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="done"
+              aria-describedby="barcode-help"
+              data-error="barcode-error"
+              required
+            >
+            <div id="barcode-error" class="field-error"></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="barcode-submit" class="btn btn-primary">Validate Barcode</button>
+            <button type="button" id="barcode-clear" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+
+        <div id="barcode-loading" class="loading-banner" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Validating barcode with Python backend…</span>
+        </div>
+
+        <div id="barcode-result" aria-live="polite"></div>
+      </section>
+
+      <aside class="card" aria-labelledby="barcode-guide-title">
+        <h2 id="barcode-guide-title">How Barcode Check Digits Work</h2>
+        <p><strong>EAN-13 (13 digits):</strong> Multiply the first 12 digits alternately by <code>1</code> and <code>3</code> from left to right. Sum them, take <code>mod 10</code>, and subtract from 10 (using 0 if 10).</p>
+        <p><strong>UPC-A (12 digits):</strong> Multiply the first 11 digits alternately by <code>3</code> and <code>1</code> from left to right, then compute the same Mod-10 check digit.</p>
+        <div class="notice-box safety">
+          <strong>Educational scope:</strong> Passing this check confirms the barcode's math is valid, not that a product exists in a retail registry.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Digitora — Learn how number checks work. Test carefully. Understand the limits.</p>
+      <p>Educational tool • Sample data only</p>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/barcode.js"></script>
+</body>
+</html>

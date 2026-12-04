@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Check-Digit Calculator — Digitora</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">D#</span>
+        <span>
+          Digitora
+          <span class="brand-subtitle">Check-Digit Validator Lab</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/barcode.html">Barcode Validator</a></li>
+          <li><a href="/card.html">Card Validator</a></li>
+          <li><a href="/calculator.html" aria-current="page">Calculator</a></li>
+          <li><a href="/simulator.html">Error Simulator</a></li>
+          <li><a href="/reports.html">Reports</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="page-header">
+      <h1>Check-Digit Calculator</h1>
+      <p>Enter a sample number without its final check digit, choose the format, and calculate the expected check digit.</p>
+    </div>
+
+    <div class="two-col-layout">
+      <section class="form-panel" aria-labelledby="calc-form-title">
+        <h2 id="calc-form-title" style="margin-block-end: 1rem;">Calculate Missing Check Digit</h2>
+
+        <div class="preset-group">
+          <span class="preset-label">Try a sample payload:</span>
+          <div class="btn-row">
+            <button type="button" class="preset-btn" data-calc-format="ean13" data-calc-value="400638133393">EAN-13 (12 digits)</button>
+            <button type="button" class="preset-btn" data-calc-format="upca" data-calc-value="03600029145">UPC-A (11 digits)</button>
+            <button type="button" class="preset-btn" data-calc-format="luhn" data-calc-value="424242424242424">Luhn (15 digits)</button>
+            <button type="button" class="preset-btn" data-calc-format="luhn" data-calc-value="7992739871">Luhn (10 digits)</button>
+          </div>
+        </div>
+
+        <form id="calc-form" action="/api/calculate" method="POST" novalidate aria-labelledby="calc-form-title">
+          <fieldset class="choice-group">
+            <legend>Supported Format</legend>
+            <div class="radio-grid">
+              <label class="radio-option">
+                <input type="radio" name="format" value="ean13" checked>
+                <span>EAN-13 (12 payload digits)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="format" value="upca">
+                <span>UPC-A (11 payload digits)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="format" value="luhn">
+                <span>Luhn (1–18 payload digits)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="calc-input">Number Without Check Digit <span aria-hidden="true">*</span></label>
+            <span id="calc-help" class="hint">Enter only the payload digits before the final check digit (digits 0–9 only).</span>
+            <input
+              type="text"
+              id="calc-input"
+              name="number"
+              class="mono-input"
+              inputmode="numeric"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="done"
+              aria-describedby="calc-help"
+              data-error="calc-error"
+              required
+            >
+            <div id="calc-error" class="field-error"></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="calc-submit" class="btn btn-accent">Calculate Check Digit</button>
+            <button type="button" id="calc-clear" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+
+        <div id="calc-loading" class="loading-banner" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Calculating check digit on Python backend…</span>
+        </div>
+
+        <div id="calc-result" aria-live="polite"></div>
+      </section>
+
+      <aside class="card" aria-labelledby="calc-guide-title">
+        <h2 id="calc-guide-title">Required Payload Lengths</h2>
+        <ul>
+          <li><strong>EAN-13:</strong> Enter <strong>12 digits</strong> → Digitora calculates the 13th digit.</li>
+          <li><strong>UPC-A:</strong> Enter <strong>11 digits</strong> → Digitora calculates the 12th digit.</li>
+          <li><strong>Luhn:</strong> Enter <strong>1 to 18 digits</strong> → Digitora appends the Mod-10 check digit.</li>
+        </ul>
+        <p>Once calculated, copy the complete number and test it in the <a href="/simulator.html">Error Simulator</a> to see how typos behave!</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Digitora — Learn how number checks work. Test carefully. Understand the limits.</p>
+      <p>Educational tool • Sample data only</p>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/calculator.js"></script>
+</body>
+</html>

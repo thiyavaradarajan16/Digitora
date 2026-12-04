@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Validation Reports &amp; Session History — Digitora</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">D#</span>
+        <span>
+          Digitora
+          <span class="brand-subtitle">Check-Digit Validator Lab</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/barcode.html">Barcode Validator</a></li>
+          <li><a href="/card.html">Card Validator</a></li>
+          <li><a href="/calculator.html">Calculator</a></li>
+          <li><a href="/simulator.html">Error Simulator</a></li>
+          <li><a href="/reports.html" aria-current="page">Reports</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="page-header">
+      <h1>Validation Reports &amp; Session History</h1>
+      <p>Review safe sample-test outcomes from your current browser session, including detected and undetected simulated mistakes.</p>
+    </div>
+
+    <section class="stats-grid" aria-label="Session summary metrics">
+      <div class="stat-card">
+        <div id="stat-total" class="stat-value">0</div>
+        <div class="stat-label">Total Session Tests</div>
+      </div>
+      <div class="stat-card">
+        <div id="stat-valid" class="stat-value">0</div>
+        <div class="stat-label">Valid / Calculated</div>
+      </div>
+      <div class="stat-card">
+        <div id="stat-detected" class="stat-value">0</div>
+        <div class="stat-label">Detected Mistakes / Invalid</div>
+      </div>
+      <div class="stat-card">
+        <div id="stat-undetected" class="stat-value">0</div>
+        <div class="stat-label">Undetected Mistakes</div>
+      </div>
+    </section>
+
+    <section class="form-panel" aria-labelledby="reports-heading">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-block-end: 1.25rem;">
+        <div>
+          <h2 id="reports-heading" style="margin-block-end: 0.25rem;">Session Test Log</h2>
+          <p class="hint" style="margin: 0;">Stored only in this browser tab's session storage; Luhn samples are masked automatically.</p>
+        </div>
+
+        <search>
+          <form id="filter-form" style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: flex-end;">
+            <div class="form-group" style="margin-block-end: 0; min-inline-size: 200px;">
+              <label for="tool-filter">Filter by Tool</label>
+              <select id="tool-filter" name="tool">
+                <option value="all">All Tools</option>
+                <option value="Barcode Validator">Barcode Validator</option>
+                <option value="Card Validator">Card Validator</option>
+                <option value="Check-Digit Calculator">Check-Digit Calculator</option>
+                <option value="Error Simulator">Error Simulator</option>
+              </select>
+            </div>
+            <button type="button" id="clear-history-btn" class="btn btn-danger">Clear History</button>
+          </form>
+        </search>
+      </div>
+
+      <div id="reports-container"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Digitora — Learn how number checks work. Test carefully. Understand the limits.</p>
+      <p>Educational tool • Sample data only</p>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Card Number Validator (Luhn) — Digitora</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">D#</span>
+        <span>
+          Digitora
+          <span class="brand-subtitle">Check-Digit Validator Lab</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/barcode.html">Barcode Validator</a></li>
+          <li><a href="/card.html" aria-current="page">Card Validator</a></li>
+          <li><a href="/calculator.html">Calculator</a></li>
+          <li><a href="/simulator.html">Error Simulator</a></li>
+          <li><a href="/reports.html">Reports</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="page-header">
+      <h1>Card Number Validator (Luhn Check)</h1>
+      <p>Test sample numbers with the Luhn (Mod-10) algorithm and learn what a passing check actually means.</p>
+    </div>
+
+    <div class="notice-box caution" style="margin-block-end: 1.5rem;" role="note">
+      <strong>Sample Test Numbers Only:</strong> Do not enter real credit card numbers, CVVs, PINs, or passwords.
+      Passing Luhn only verifies mathematical formatting — it does <strong>not</strong> prove a card is genuine, active, issued, or approved.
+    </div>
+
+    <div class="two-col-layout">
+      <section class="form-panel" aria-labelledby="card-form-title">
+        <h2 id="card-form-title" style="margin-block-end: 1rem;">Run Luhn Check on Sample Number</h2>
+
+        <div class="preset-group">
+          <span class="preset-label">Try a safe sample test value:</span>
+          <div class="btn-row">
+            <button type="button" class="preset-btn" data-card-preset="4242424242424242">Valid 16-digit Test Card</button>
+            <button type="button" class="preset-btn" data-card-preset="4242424242424243">Invalid Luhn Sample</button>
+            <button type="button" class="preset-btn" data-card-preset="79927398713">Valid 11-digit Textbook Sample</button>
+            <button type="button" class="preset-btn" data-card-preset="4242-ABCD-4242">Non-digit Error</button>
+          </div>
+        </div>
+
+        <form id="card-form" action="/api/validate/card" method="POST" novalidate aria-labelledby="card-form-title">
+          <div class="form-group">
+            <label for="card-input">Sample Test Number <span aria-hidden="true">*</span></label>
+            <span id="card-help" class="hint">Enter 2 to 19 digits (0–9 only, standard sample cards are 13–19 digits). No spaces or dashes.</span>
+            <input
+              type="text"
+              id="card-input"
+              name="number"
+              class="mono-input"
+              inputmode="numeric"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="done"
+              aria-describedby="card-help"
+              data-error="card-error"
+              required
+            >
+            <div id="card-error" class="field-error"></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="card-submit" class="btn btn-primary">Run Luhn Check</button>
+            <button type="button" id="card-clear" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+
+        <div id="card-loading" class="loading-banner" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Running Luhn algorithm on Python backend…</span>
+        </div>
+
+        <div id="card-result" aria-live="polite"></div>
+      </section>
+
+      <aside class="card" aria-labelledby="luhn-guide-title">
+        <h2 id="luhn-guide-title">What Passing Luhn Means</h2>
+        <p>The <strong>Luhn algorithm</strong> (created by Hans Peter Luhn in 1954) is a lightweight math formula that helps apps catch accidental typos before sending data further.</p>
+        <ul>
+          <li>It <strong>does</strong> catch any single-digit typo.</li>
+          <li>It <strong>does</strong> catch almost all adjacent digit swaps (except swapping <code>0</code> and <code>9</code>).</li>
+          <li>It <strong>does not</strong> connect to any bank, issuer, or payment network.</li>
+          <li>Anyone can generate a number that passes Luhn — it is a typo filter, not proof of authenticity.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Digitora — Learn how number checks work. Test carefully. Understand the limits.</p>
+      <p>Educational tool • Sample data only</p>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/card.js"></script>
+</body>
+</html>

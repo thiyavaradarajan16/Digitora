@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Error Simulator — Digitora</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">D#</span>
+        <span>
+          Digitora
+          <span class="brand-subtitle">Check-Digit Validator Lab</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/barcode.html">Barcode Validator</a></li>
+          <li><a href="/card.html">Card Validator</a></li>
+          <li><a href="/calculator.html">Calculator</a></li>
+          <li><a href="/simulator.html" aria-current="page">Error Simulator</a></li>
+          <li><a href="/reports.html">Reports</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="page-header">
+      <h1>Typing Error Simulator</h1>
+      <p>Start with a valid sample number, introduce a controlled typing mistake, and observe the actual validator outcome — including mathematical blind spots.</p>
+    </div>
+
+    <div class="two-col-layout">
+      <section class="form-panel" aria-labelledby="sim-form-title">
+        <h2 id="sim-form-title" style="margin-block-end: 1rem;">Simulate a Typing Mistake</h2>
+
+        <div class="preset-group">
+          <span class="preset-label">Load an educational scenario:</span>
+          <div class="btn-row">
+            <button type="button" class="preset-btn" data-sim-format="ean13" data-sim-number="4006381333931" data-sim-mistake="single_digit_change" data-sim-pos="3" data-sim-digit="9">EAN-13 Single Change</button>
+            <button type="button" class="preset-btn" data-sim-format="ean13" data-sim-number="0500000000005" data-sim-mistake="adjacent_swap" data-sim-pos="1" data-sim-digit="">EAN-13 Swap 0↔5 (Blind Spot!)</button>
+            <button type="button" class="preset-btn" data-sim-format="upca" data-sim-number="036000291452" data-sim-mistake="missing_digit" data-sim-pos="4" data-sim-digit="">UPC-A Missing Digit</button>
+            <button type="button" class="preset-btn" data-sim-format="luhn" data-sim-number="4092424242424243" data-sim-mistake="adjacent_swap" data-sim-pos="2" data-sim-digit="">Luhn Swap 0↔9 (Blind Spot!)</button>
+            <button type="button" class="preset-btn" data-sim-format="luhn" data-sim-number="4242424242424242" data-sim-mistake="extra_digit" data-sim-pos="5" data-sim-digit="7">Luhn Extra Digit</button>
+          </div>
+        </div>
+
+        <form id="sim-form" action="/api/simulate" method="POST" novalidate aria-labelledby="sim-form-title">
+          <fieldset class="choice-group">
+            <legend>1. Choose Algorithm Format</legend>
+            <div class="radio-grid">
+              <label class="radio-option">
+                <input type="radio" name="format" value="ean13" checked>
+                <span>EAN-13 (13 digits)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="format" value="upca">
+                <span>UPC-A (12 digits)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="format" value="luhn">
+                <span>Luhn (sample number)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="sim-input">2. Valid Starting Sample Number <span aria-hidden="true">*</span></label>
+            <span id="sim-help" class="hint">Must be a valid sample number for the selected format (digits 0–9 only).</span>
+            <input
+              type="text"
+              id="sim-input"
+              name="number"
+              class="mono-input"
+              inputmode="numeric"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              aria-describedby="sim-help"
+              data-error="sim-error"
+              required
+            >
+            <div id="sim-error" class="field-error"></div>
+          </div>
+
+          <fieldset class="choice-group">
+            <legend>3. Choose Typing Mistake to Simulate</legend>
+            <div class="radio-grid">
+              <label class="radio-option">
+                <input type="radio" name="mistake_type" value="single_digit_change" checked>
+                <span>Single-digit change</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="mistake_type" value="adjacent_swap">
+                <span>Adjacent digit swap</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="mistake_type" value="missing_digit">
+                <span>Missing digit</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="mistake_type" value="extra_digit">
+                <span>Extra digit</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="advanced-row">
+            <div class="form-group" style="margin-block-end: 0;">
+              <label for="sim-position">Digit Position (optional)</label>
+              <span id="sim-pos-help" class="hint">1-based index (leave blank for automatic).</span>
+              <input type="text" id="sim-position" name="position" inputmode="numeric" aria-describedby="sim-pos-help" placeholder="Auto">
+            </div>
+            <div class="form-group" style="margin-block-end: 0;">
+              <label for="sim-digit">New / Extra Digit (optional)</label>
+              <span id="sim-digit-help" class="hint">Single digit 0–9 for change/extra.</span>
+              <input type="text" id="sim-digit" name="new_digit" inputmode="numeric" maxlength="1" aria-describedby="sim-digit-help" placeholder="Auto">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="sim-submit" class="btn btn-primary">Run Error Simulation</button>
+            <button type="button" id="sim-clear" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+
+        <div id="sim-loading" class="loading-banner" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Simulating mistake and re-validating…</span>
+        </div>
+
+        <div id="sim-result" aria-live="polite"></div>
+      </section>
+
+      <aside class="card" aria-labelledby="sim-guide-title">
+        <h2 id="sim-guide-title">What Can Slip Past Check Digits?</h2>
+        <p>Check digits do <strong>not</strong> guarantee 100% error detection. Try the blind-spot presets on the left to watch real mathematical exceptions in action:</p>
+        <ul>
+          <li><strong>EAN-13 / UPC-A Adjacent Swap:</strong> Swapping two neighbours that differ by <code>5</code> (like <code>0</code> and <code>5</code>) goes <strong>undetected</strong> because <code>2 × 5 = 10 ≡ 0 (mod 10)</code>.</li>
+          <li><strong>Luhn Adjacent Swap:</strong> Swapping <code>0</code> and <code>9</code> (<code>09 ↔ 90</code>) goes <strong>undetected</strong> because both contribute <code>9</code> to the Luhn sum.</li>
+          <li><strong>Missing / Extra Digit:</strong> Caught 100% of the time in fixed-length barcodes, while Luhn accepts variable lengths so roughly 1 in 10 length mistakes can still pass by chance.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Digitora — Learn how number checks work. Test carefully. Understand the limits.</p>
+      <p>Educational tool • Sample data only</p>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/simulator.js"></script>
+</body>
+</html>
